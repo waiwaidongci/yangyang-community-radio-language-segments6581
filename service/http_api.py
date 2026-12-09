@@ -84,10 +84,35 @@ class Handler(BaseHTTPRequestHandler):
             except ValueError as exc:
                 raise ServiceError(400, "invalid_limit", "Use one limit between 1 and 100") from exc
             return 200, {"events": app.recent_actions(limit)}
+        archive = getattr(app, "archive", None)
+        if archive is not None and target.path.startswith("/v1/archive/"):
+            from .archive_http import dispatch as archive_dispatch
+            values = parse_qs(target.query, max_num_fields=8, keep_blank_values=True)
+            return archive_dispatch(archive, "GET", target.path, values, b"")
         raise ServiceError(404, "not_found", "Unknown endpoint")
 
     def post_route(self):
         target = urlsplit(self.path)
+        if target.path.startswith("/v1/archive/"):
+            archive = getattr(self.server.app, "archive", None)
+            if archive is None:
+                raise ServiceError(404, "not_found", "Archive is not configured")
+            if self.headers.get_content_type() != "application/json":
+                raise ServiceError(415, "unsupported_media_type", "Use application/json")
+            if self.headers.get("Transfer-Encoding"):
+                raise ServiceError(400, "invalid_framing", "Use a fixed Content-Length")
+            lengths = self.headers.get_all("Content-Length", [])
+            if len(lengths) != 1 or not lengths[0].isascii() or not lengths[0].isdecimal():
+                raise ServiceError(400, "invalid_length", "Supply one Content-Length")
+            length = int(lengths[0])
+            if length > 64 * 1024 * 1024:
+                raise ServiceError(413, "payload_too_large", "Archive JSON input exceeds limit")
+            raw = self.rfile.read(length)
+            if len(raw) != length:
+                raise ServiceError(400, "incomplete_body", "Body did not match Content-Length")
+            from .archive_http import dispatch as archive_dispatch
+            values = parse_qs(target.query, max_num_fields=8, keep_blank_values=True)
+            return archive_dispatch(archive, "POST", target.path, values, raw)
         parts = target.path.split("/")
         if len(parts) != 4 or parts[1:3] != ["v1", "actions"] or not parts[3] or target.query:
             raise ServiceError(404, "not_found", "Unknown endpoint")

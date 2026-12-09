@@ -10,6 +10,7 @@ from .domain import workflow
 from .errors import ServiceError
 from .http_api import serve
 from . import maintenance
+from . import archive_cli
 from .scenario import load_steps, play
 
 
@@ -21,6 +22,9 @@ def parser_for(actions):
     server = sub.add_parser("serve", help="Run the HTTP API")
     server.add_argument("--host", default=os.getenv("SEARCH_HOST", "127.0.0.1"))
     server.add_argument("--port", type=int, default=int(os.getenv("SEARCH_PORT", "8080")))
+    server.add_argument("--archive-config",
+                        default=os.getenv("ARCHIVE_CONFIG"),
+                        help="Optional dual-library archive config mounted at /v1/archive")
     sub.add_parser("actions", help="List supported business actions")
     audit = sub.add_parser("audit", help="Read recent committed actions")
     audit.add_argument("--limit", type=int, choices=range(1, 101), default=25, metavar="1..100")
@@ -28,7 +32,9 @@ def parser_for(actions):
     demo.add_argument("--scenario", type=Path, default=Path("fixtures/demo.json"))
     demo.add_argument("--run-id", help="Reuse this value for idempotent retries")
     maintenance.register(sub)
-    reserved = {"serve", "actions", "audit", "demo", "call", "snapshot", "inspect-snapshot"}
+    archive_cli.register(sub)
+    reserved = {"serve", "actions", "audit", "demo", "call", "snapshot",
+                "inspect-snapshot", "archive", *archive_cli.FLAT_COMMANDS}
     for name in ("call", *sorted(actions)):
         if name in actions and name in reserved:
             raise ValueError(f"Reserved action name: {name}")
@@ -62,11 +68,22 @@ def main(argv=None):
             result = {"actions": sorted(workflow.ACTIONS)}
         elif args.command in {"snapshot", "inspect-snapshot"}:
             result = maintenance.execute(args)
+        elif args.command == "archive" and args.archive_command == "serve":
+            archive_cli.run_serve(args)
+            return 0
+        elif args.command == "archive-serve":
+            archive_cli.run_serve(args)
+            return 0
+        elif args.command == "archive" or args.command.startswith("archive-"):
+            result = archive_cli.execute(args)
         else:
             app = Application(args.db, workflow.configure, workflow.ACTIONS,
                               getattr(workflow, "REPLAY_ACTIONS", ()))
             match args.command:
                 case "serve":
+                    if getattr(args, "archive_config", None):
+                        from .archive import DualArchive
+                        app.archive = DualArchive.from_config(args.archive_config)
                     serve(app, args.host, args.port)
                     return 0
                 case "audit":

@@ -17,6 +17,9 @@ class Application:
         self.storage = Storage(path, configure)
         self.actions = dict(actions)
         self.replay_actions = set(self.actions if replay_actions is None else replay_actions)
+        # Optional dual-library archive (service.archive.DualArchive); when
+        # attached, http_api exposes /v1/archive/* alongside business actions.
+        self.archive = None
 
     def dispatch(self, action, data, request_id=None):
         operation = self.actions.get(action)

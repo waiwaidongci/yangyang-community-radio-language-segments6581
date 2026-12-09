@@ -41,6 +41,10 @@ service/             业务服务包
   maintenance.py   SQLite 快照与摘要校验命令
   snapshot.py      复制已提交状态并原子发布备份文件
   snapshot_report.py  备份完整性、摘要与表行数
+  archive.py       双库留档：期号指纹、内容寻址片段共用、容量规划与断网复播
+  dual_archive.py  双库留档兼容导入门面（DualArchive/ArchiveLibrary 等别名）
+  archive_cli.py   archive 子命令与 archive-* 扁平别名
+  archive_http.py  归档 JSON API（/v1/archive/*）与独立归档服务
   domain/           持久化业务状态、约束和计算
     audiences.py       Maintain current audience profiles with sponsor and channel constraints.
     decisions.py       Use structured domain evidence and preserve exact quoted provenance.
@@ -64,3 +68,4 @@ Makefile             test、demo 和 run 快捷命令
 - [HTTP 接口](docs/API.md)与[HTTP 示例请求](examples/actions.http)
 - [端到端演示](docs/SCENARIO.md)
 - [备份与恢复](docs/OPERATIONS.md)
+- [双库留档与断网复播](docs/ARCHIVE.md)
