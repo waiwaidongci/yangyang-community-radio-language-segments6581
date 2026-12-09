@@ -1,0 +1,391 @@
+{
+  "first": {
+    "state": "rebroadcast_excerpt_ready",
+    "issuable": true,
+    "anchors": [
+      "greeting",
+      "market"
+    ],
+    "seconds": 90,
+    "source_language": "zh",
+    "target_language": "es",
+    "range": [
+      15,
+      105
+    ],
+    "diagnostic": {
+      "metric": "bilingual-anchor-duration",
+      "expected": {
+        "seconds_per_language": 90,
+        "overlap_seconds": 0
+      },
+      "observed": {
+        "languages": {
+          "zh": {
+            "covered_seconds": 90,
+            "overlap_seconds": 0,
+            "repeated_anchors": 0
+          },
+          "es": {
+            "covered_seconds": 90,
+            "overlap_seconds": 0,
+            "repeated_anchors": 0
+          }
+        },
+        "mismatched_anchors": []
+      },
+      "failed": []
+    }
+  },
+  "second": {
+    "state": "parallel_timing_hold",
+    "issuable": false,
+    "diagnostic": {
+      "metric": "bilingual-anchor-duration",
+      "expected": {
+        "seconds_per_language": 90,
+        "overlap_seconds": 0
+      },
+      "observed": {
+        "languages": {
+          "zh": {
+            "covered_seconds": 90,
+            "overlap_seconds": 0,
+            "repeated_anchors": 0
+          },
+          "es": {
+            "covered_seconds": 90,
+            "overlap_seconds": 5,
+            "repeated_anchors": 0
+          }
+        },
+        "mismatched_anchors": [
+          "market"
+        ]
+      },
+      "failed": [
+        "overlap",
+        "anchor_pairs"
+      ]
+    }
+  },
+  "initial": {
+    "shelf": "reading-room",
+    "edition": "morning-edition",
+    "expected_generation": 0,
+    "rows": [
+      {
+        "operation": "upsert",
+        "scope": "published",
+        "starts": 10,
+        "until": 100,
+        "document": "bulletin-1",
+        "record": {
+          "heading": "第 19 天母带轮播计划",
+          "quotation": "00–120 秒可编中西双语。",
+          "station": "shore-fm",
+          "program": "harbor-voices",
+          "recording": "day-19",
+          "replacement": "master-3",
+          "kind": "broadcast-plan",
+          "details": {
+            "range": [
+              0,
+              120
+            ],
+            "languages": [
+              "zh",
+              "es"
+            ]
+          }
+        }
+      },
+      {
+        "operation": "upsert",
+        "scope": "published",
+        "starts": 10,
+        "until": 100,
+        "document": "bulletin-2",
+        "record": {
+          "heading": "社区巡播授权",
+          "quotation": "当前母带允许社区巡播放送，授权窗口 0–120 秒。",
+          "station": "shore-fm",
+          "program": "harbor-voices",
+          "recording": "day-19",
+          "replacement": "master-3",
+          "kind": "permission",
+          "details": {
+            "range": [
+              0,
+              120
+            ],
+            "languages": [
+              "zh",
+              "es"
+            ],
+            "channels": [
+              "community-rebroadcast"
+            ]
+          }
+        }
+      },
+      {
+        "operation": "upsert",
+        "scope": "published",
+        "starts": 10,
+        "until": 100,
+        "document": "bulletin-3",
+        "record": {
+          "heading": "zh greeting 文稿",
+          "quotation": "欢迎来到港湾之声。",
+          "station": "shore-fm",
+          "program": "harbor-voices",
+          "recording": "day-19",
+          "replacement": "master-3",
+          "kind": "parallel-segment",
+          "details": {
+            "language": "zh",
+            "range": [
+              0,
+              60
+            ],
+            "paired_range": [
+              0,
+              60
+            ],
+            "anchor": "greeting"
+          }
+        }
+      },
+      {
+        "operation": "upsert",
+        "scope": "published",
+        "starts": 10,
+        "until": 100,
+        "document": "bulletin-4",
+        "record": {
+          "heading": "zh market 文稿",
+          "quotation": "我们转到码头市集。",
+          "station": "shore-fm",
+          "program": "harbor-voices",
+          "recording": "day-19",
+          "replacement": "master-3",
+          "kind": "parallel-segment",
+          "details": {
+            "language": "zh",
+            "range": [
+              60,
+              120
+            ],
+            "paired_range": [
+              60,
+              120
+            ],
+            "anchor": "market"
+          }
+        }
+      },
+      {
+        "operation": "upsert",
+        "scope": "published",
+        "starts": 10,
+        "until": 100,
+        "document": "bulletin-5",
+        "record": {
+          "heading": "es greeting 文稿",
+          "quotation": "Bienvenidos a Voces del Puerto.",
+          "station": "shore-fm",
+          "program": "harbor-voices",
+          "recording": "day-19",
+          "replacement": "master-3",
+          "kind": "parallel-segment",
+          "details": {
+            "language": "es",
+            "range": [
+              0,
+              60
+            ],
+            "paired_range": [
+              0,
+              60
+            ],
+            "anchor": "greeting"
+          }
+        }
+      },
+      {
+        "operation": "upsert",
+        "scope": "published",
+        "starts": 10,
+        "until": 100,
+        "document": "bulletin-6",
+        "record": {
+          "heading": "es market 文稿",
+          "quotation": "Pasemos al mercado del muelle.",
+          "station": "shore-fm",
+          "program": "harbor-voices",
+          "recording": "day-19",
+          "replacement": "master-3",
+          "kind": "parallel-segment",
+          "details": {
+            "language": "es",
+            "range": [
+              60,
+              120
+            ],
+            "paired_range": [
+              60,
+              120
+            ],
+            "anchor": "market"
+          }
+        }
+      },
+      {
+        "operation": "upsert",
+        "scope": "published",
+        "starts": 10,
+        "until": 100,
+        "document": "damaged-import",
+        "record": {
+          "heading": "第 19 天母带轮播计划",
+          "quotation": "00–120 秒可编中西双语。",
+          "station": "shore-fm",
+          "program": "harbor-voices",
+          "recording": "day-19",
+          "replacement": "master-3",
+          "kind": "broadcast-plan",
+          "details": {
+            "range": [
+              120,
+              0
+            ],
+            "languages": [
+              "zh",
+              "es"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "revised": {
+    "shelf": "reading-room",
+    "edition": "afternoon-edition",
+    "expected_generation": 1,
+    "rows": [
+      {
+        "operation": "upsert",
+        "scope": "published",
+        "starts": 10,
+        "until": 100,
+        "document": "bulletin-6",
+        "record": {
+          "heading": "es market 文稿",
+          "quotation": "El montaje anotó la entrada del mercado a los 55 segundos.",
+          "station": "shore-fm",
+          "program": "harbor-voices",
+          "recording": "day-19",
+          "replacement": "master-3",
+          "kind": "parallel-segment",
+          "details": {
+            "language": "es",
+            "range": [
+              55,
+              120
+            ],
+            "paired_range": [
+              60,
+              120
+            ],
+            "anchor": "market"
+          }
+        }
+      }
+    ]
+  },
+  "repaired": {
+    "shelf": "reading-room",
+    "edition": "verified-edition",
+    "expected_generation": 2,
+    "rows": [
+      {
+        "operation": "upsert",
+        "scope": "published",
+        "starts": 10,
+        "until": 100,
+        "document": "bulletin-6",
+        "record": {
+          "heading": "es market 文稿",
+          "quotation": "Segunda revisión: el mercado entra a los 60 segundos.",
+          "station": "shore-fm",
+          "program": "harbor-voices",
+          "recording": "day-19",
+          "replacement": "master-3",
+          "kind": "parallel-segment",
+          "details": {
+            "language": "es",
+            "range": [
+              60,
+              120
+            ],
+            "paired_range": [
+              60,
+              120
+            ],
+            "anchor": "market"
+          }
+        }
+      }
+    ]
+  },
+  "grant": {
+    "shelf": "reading-room",
+    "actor": "lead-reader",
+    "expected_epoch": 0,
+    "expires": 80,
+    "role": "editor",
+    "channels": [
+      "community-rebroadcast"
+    ],
+    "scopes": [
+      "published"
+    ],
+    "sponsor": "none"
+  },
+  "request": {
+    "shelf": "reading-room",
+    "actor": "lead-reader",
+    "channel": "community-rebroadcast",
+    "query": {
+      "words": "港湾 mercado",
+      "station": "shore-fm",
+      "program": "harbor-voices",
+      "recording": "day-19",
+      "replacement": "master-3",
+      "range": [
+        15,
+        105
+      ],
+      "source_language": "zh",
+      "target_language": "es"
+    }
+  },
+  "file": {
+    "file": "counter-question-12",
+    "actor": "lead-reader"
+  },
+  "handoff": {
+    "file": "counter-question-12",
+    "actor": "lead-reader",
+    "copy": "receipt-12"
+  },
+  "changes": {
+    "target_language": "en"
+  },
+  "stage": "stage-radio-segment-edition",
+  "publish": "publish-radio-segment-edition",
+  "search": "find-aligned-radio-excerpts",
+  "open": "open-radio-alignment-question",
+  "diagnose": "diagnose-radio-anchor-timing"
+}
